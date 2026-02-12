@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced CSS Accordion Generator - Pro Edition</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --dark-bg: #1a1a2e;
+            --darker-bg: #0f0f1e;
+            --card-bg: #16213e;
+            --text-light: #e4e4e4;
+            --text-muted: #9ca3af;
+            --border-color: #2d3748;
+            --accent-color: #667eea;
+            --shadow-lg: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: var(--dark-bg);
+        }
+
+        .animated-bg::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+            top: -250px;
+            right: -250px;
+            animation: float 20s infinite;
+        }
+
+        .animated-bg::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(245, 87, 108, 0.1) 0%, transparent 70%);
+            bottom: -200px;
+            left: -200px;
+            animation: float 15s infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(100px, -100px) rotate(90deg); }
+            50% { transform: translate(200px, 50px) rotate(180deg); }
+            75% { transform: translate(50px, 150px) rotate(270deg); }
+        }
+
+        /* Header Section */
+        .header-section {
+            padding: 3rem 0 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .main-title {
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            animation: slideDown 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Feature Pills */
+        .feature-pills {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+            animation: fadeIn 1s ease-out 0.4s both;
+        }
+
+        .feature-pill {
+            background: rgba(102, 126, 234, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-pill:hover {
+            background: rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .feature-pill i {
+            color: var(--accent-color);
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 1rem 3rem;
+        }
+
+        /* Control Panel */
+        .control-panel {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+            animation: fadeIn 0.8s ease-out 0.6s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title i {
+            color: var(--accent-color);
+        }
+
+        /* Tabs */
+        .custom-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.75rem 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-light);
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .tab-btn.active {
+            color: var(--accent-color);
+            background: rgba(102, 126, 234, 0.15);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        /* Form Controls */
+        .control-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .control-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .control-input,
+        .control-select {
+            width: 100%;
+            background: var(--darker-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-light);
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .control-input:focus,
+        .control-select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .color-input-wrapper {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .color-picker {
+            width: 60px;
+            height: 42px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .color-picker:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-color);
+        }
+
+        .color-text {
+            flex: 1;
+            text-transform: uppercase;
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Preset Buttons */
+        .preset-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+        }
+
+        .preset-btn {
+            padding: 1rem;
+            background: var(--darker-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preset-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-gradient);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        .preset-btn:hover::before {
+            left: 0;
+            opacity: 0.1;
+        }
+
+        .preset-btn:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .preset-btn.active {
+            border-color: var(--accent-color);
+            background: rgba(102, 126, 234, 0.15);
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--border-color);
+            transition: 0.4s;
+            border-radius: 30px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background: var(--primary-gradient);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+
+        /* Preview Section */
+        .preview-container {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            min-height: 400px;
+            animation: fadeIn 0.8s ease-out 0.8s both;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .preview-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .preview-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary-custom {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary-custom {
+            background: var(--darker-bg);
+            color: var(--text-light);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary-custom:hover {
+            background: rgba(102, 126, 234, 0.1);
+            border-color: var(--accent-color);
+        }
+
+        /* Code Output */
+        .code-output {
+            background: var(--darker-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border: 1px solid var(--border-color);
+            position: relative;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .code-output pre {
+            margin: 0;
+            color: var(--text-light);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .copy-code-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            background: rgba(102, 126, 234, 0.2);
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .copy-code-btn:hover {
+            background: rgba(102, 126, 234, 0.3);
+        }
+
+        /* Toast Notification */
+        .toast-notification {
+            position: fixed;
+            bottom: -100px;
+            right: 2rem;
+            background: var(--success-gradient);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+        }
+
+        .toast-notification.show {
+            bottom: 2rem;
+        }
+
+        /* Range Slider */
+        .range-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: var(--darker-bg);
+            outline: none;
+            border: 1px solid var(--border-color);
+        }
+
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .range-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .range-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            cursor: pointer;
+            border: none;
+        }
+
+        .range-value {
+            display: inline-block;
+            min-width: 60px;
+            text-align: right;
+            font-family: 'Fira Code', monospace;
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2rem;
+            }
+
+            .control-panel,
+            .preview-container {
+                padding: 1.5rem;
+            }
+
+            .preset-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+
+            .toast-notification {
+                right: 1rem;
+                left: 1rem;
+            }
+
+            .feature-pills {
+                font-size: 0.75rem;
+            }
+
+            .tab-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--darker-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7c8fe7;
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg"></div>
+
+    <!-- Header -->
+    <div class="header-section">
+        <div class="container">
+            <h1 class="main-title"><i class="fas fa-bars-staggered"></i> Advanced Accordion Generator</h1>
+            <p class="subtitle">Create beautiful, responsive, and feature-rich accordions with live preview & instant code export</p>
+            
+            <div class="feature-pills">
+                <div class="feature-pill">
+                    <i class="fas fa-rocket"></i>
+                    <span>Live Preview</span>
+                </div>
+                <div class="feature-pill">
+                    <i class="fas fa-palette"></i>
+                    <span>Custom Themes</span>
+                </div>
+                <div class="feature-pill">
+                    <i class="fas fa-code"></i>
+                    <span>Clean Code</span>
+                </div>
+                <div class="feature-pill">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Fully Responsive</span>
+                </div>
+                <div class="feature-pill">
+                    <i class="fas fa-magic"></i>
+                    <span>Smooth Animations</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="row">
+            <!-- Control Panel -->
+            <div class="col-lg-5 mb-4">
+                <div class="control-panel">
+                    <h2 class="section-title">
+                        <i class="fas fa-sliders-h"></i>
+                        Customization Controls
+                    </h2>
+
+                    <!-- Tabs -->
+                    <div class="custom-tabs">
+                        <button class="tab-btn active" data-tab="presets">
+                            <i class="fas fa-star"></i> Presets
+                        </button>
+                        <button class="tab-btn" data-tab="structure">
+                            <i class="fas fa-layer-group"></i> Structure
+                        </button>
+                        <button class="tab-btn" data-tab="colors">
+                            <i class="fas fa-palette"></i> Colors
+                        </button>
+                        <button class="tab-btn" data-tab="spacing">
+                            <i class="fas fa-arrows-alt"></i> Spacing
+                        </button>
+                        <button class="tab-btn" data-tab="behavior">
+                            <i class="fas fa-cog"></i> Behavior
+                        </button>
+                    </div>
+
+                    <!-- Tab Contents -->
+                    <div id="presets" class="tab-content active">
+                        <div class="preset-grid">
+                            <div class="preset-btn active" data-preset="modern">
+                                <i class="fas fa-rocket"></i><br>Modern Dark
+                            </div>
+                            <div class="preset-btn" data-preset="elegant">
+                                <i class="fas fa-gem"></i><br>Elegant Light
+                            </div>
+                            <div class="preset-btn" data-preset="neon">
+                                <i class="fas fa-bolt"></i><br>Neon Glow
+                            </div>
+                            <div class="preset-btn" data-preset="minimal">
+                                <i class="fas fa-minus"></i><br>Minimal
+                            </div>
+                            <div class="preset-btn" data-preset="gradient">
+                                <i class="fas fa-fill-drip"></i><br>Gradient
+                            </div>
+                            <div class="preset-btn" data-preset="corporate">
+                                <i class="fas fa-building"></i><br>Corporate
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="structure" class="tab-content">
+                        <div class="control-group">
+                            <label class="control-label">Number of Items</label>
+                            <div class="d-flex align-items-center gap-3">
+                                <input type="range" class="range-slider flex-grow-1" id="itemCount" min="2" max="8" value="4">
+                                <span class="range-value" id="itemCountValue">4</span>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Icon Type</label>
+                            <select class="control-select" id="iconType">
+                                <option value="chevron">Chevron Down</option>
+                                <option value="plus">Plus / Minus</option>
+                                <option value="arrow">Arrow Right</option>
+                                <option value="caret">Caret</option>
+                                <option value="none">No Icon</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Animation Speed (ms)</label>
+                            <div class="d-flex align-items-center gap-3">
+                                <input type="range" class="range-slider flex-grow-1" id="animSpeed" min="100" max="800" step="50" value="300">
+                                <span class="range-value" id="animSpeedValue">300ms</span>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Border Radius (px)</label>
+                            <div class="d-flex align-items-center gap-3">
+                                <input type="range" class="range-slider flex-grow-1" id="borderRadius" min="0" max="30" value="12">
+                                <span class="range-value" id="borderRadiusValue">12px</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="colors" class="tab-content">
+                        <div class="control-group">
+                            <label class="control-label">Header Background</label>
+                            <div class="color-input-wrapper">
+                                <input type="color" class="color-picker" id="headerBg" value="#2d3748">
+                                <input type="text" class="control-input color-text" id="headerBgText" value="#2d3748">
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Header Text Color</label>
+                            <div class="color-input-wrapper">
+                                <input type="color" class="color-picker" id="headerText" value="#ffffff">
+                                <input type="text" class="control-input color-text" id="headerTextText" value="#ffffff">
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Content Background</label>
+                            <div class="color-input-wrapper">
+                                <input type="color" class="color-picker" id="contentBg" value="#1a202c">
+                                <input type="text" class="control-input color-text" id="contentBgText" value="#1a202c">
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Content Text Color</label>
+                            <div class="color-input-wrapper">
+                                <input type="color" class="color-picker" id="contentText" value="#e2e8f0">
+                                <input type="text" class="control-input color-text" id="contentTextText" value="#e2e8f0">
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Accent Color</label>
+                            <div class="color-input-wrapper">
+                                <input type="color" class="color-picker" id="accentColor" value="#667eea">
+                                <input type="text" class="control-input color-text" id="accentColorText" value="#667eea">
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Border Color</label>
+                            <div class="color-input-wrapper">
+                                <input type="color" class="color-picker" id="borderColor" value="#4a5568">
+                                <input type="text" class="control-input color-text" id="borderColorText" value="#4a5568">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="spacing" class="tab-content">
+                        <div class="control-group">
+                            <label class="control-label">Header Padding (px)</label>
+                            <div class="d-flex align-items-center gap-3">
+                                <input type="range" class="range-slider flex-grow-1" id="headerPadding" min="8" max="32" value="16">
+                                <span class="range-value" id="headerPaddingValue">16px</span>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Content Padding (px)</label>
+                            <div class="d-flex align-items-center gap-3">
+                                <input type="range" class="range-slider flex-grow-1" id="contentPadding" min="8" max="40" value="20">
+                                <span class="range-value" id="contentPaddingValue">20px</span>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Gap Between Items (px)</label>
+                            <div class="d-flex align-items-center gap-3">
+                                <input type="range" class="range-slider flex-grow-1" id="itemGap" min="0" max="30" value="12">
+                                <span class="range-value" id="itemGapValue">12px</span>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Border Width (px)</label>
+                            <div class="d-flex align-items-center gap-3">
+                                <input type="range" class="range-slider flex-grow-1" id="borderWidth" min="0" max="5" value="1">
+                                <span class="range-value" id="borderWidthValue">1px</span>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Shadow Intensity</label>
+                            <div class="d-flex align-items-center gap-3">
+                                <input type="range" class="range-slider flex-grow-1" id="shadowSize" min="0" max="30" value="0">
+                                <span class="range-value" id="shadowSizeValue">0px</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="behavior" class="tab-content">
+                        <div class="control-group">
+                            <label class="control-label d-flex justify-content-between align-items-center">
+                                <span>Exclusive Expand (Only one open at a time)</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="exclusiveExpand" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </label>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label d-flex justify-content-between align-items-center">
+                                <span>Hover Effect</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="hoverEffect" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </label>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label d-flex justify-content-between align-items-center">
+                                <span>Show Icon Rotation Animation</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="iconRotation" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </label>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Open First Item by Default</label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="openFirst">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview Panel -->
+            <div class="col-lg-7">
+                <div class="preview-container">
+                    <div class="preview-header">
+                        <h2 class="preview-title">
+                            <i class="fas fa-eye"></i>
+                            Live Preview
+                        </h2>
+                        <div class="preview-actions">
+                            <button class="action-btn btn-secondary-custom" id="viewCodeBtn">
+                                <i class="fas fa-code"></i>
+                                View Code
+                            </button>
+                            <button class="action-btn btn-primary-custom" id="copyCodeBtn">
+                                <i class="fas fa-copy"></i>
+                                Copy Code
+                            </button>
+                            <button class="action-btn btn-secondary-custom" id="downloadBtn">
+                                <i class="fas fa-download"></i>
+                                Download
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Accordion Preview Area -->
+                    <div id="accordionPreview" style="max-width: 100%;"></div>
+
+                    <!-- Code Output (Hidden by default) -->
+                    <div class="code-output" id="codeOutput" style="display: none;">
+                        <button class="copy-code-btn" id="copyCodeBtn2">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                        <pre id="codeContent"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-notification" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Code copied to clipboard!</span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Configuration Object
+        const config = {
+            itemCount: 4,
+            iconType: 'chevron',
+            animSpeed: 300,
+            borderRadius: 12,
+            headerBg: '#2d3748',
+            headerText: '#ffffff',
+            contentBg: '#1a202c',
+            contentText: '#e2e8f0',
+            accentColor: '#667eea',
+            borderColor: '#4a5568',
+            headerPadding: 16,
+            contentPadding: 20,
+            itemGap: 12,
+            borderWidth: 1,
+            shadowSize: 0,
+            exclusiveExpand: true,
+            hoverEffect: true,
+            iconRotation: true,
+            openFirst: false
+        };
+
+        // Presets
+        const presets = {
+            modern: {
+                headerBg: '#2d3748',
+                headerText: '#ffffff',
+                contentBg: '#1a202c',
+                contentText: '#e2e8f0',
+                accentColor: '#667eea',
+                borderColor: '#4a5568',
+                borderRadius: 12,
+                shadowSize: 0
+            },
+            elegant: {
+                headerBg: '#f7fafc',
+                headerText: '#2d3748',
+                contentBg: '#ffffff',
+                contentText: '#4a5568',
+                accentColor: '#d4af37',
+                borderColor: '#e2e8f0',
+                borderRadius: 8,
+                shadowSize: 10
+            },
+            neon: {
+                headerBg: '#0f0f1e',
+                headerText: '#00f2fe',
+                contentBg: '#1a1a2e',
+                contentText: '#e4e4e4',
+                accentColor: '#f5576c',
+                borderColor: '#00f2fe',
+                borderRadius: 15,
+                shadowSize: 20
+            },
+            minimal: {
+                headerBg: '#ffffff',
+                headerText: '#000000',
+                contentBg: '#fafafa',
+                contentText: '#333333',
+                accentColor: '#000000',
+                borderColor: '#dddddd',
+                borderRadius: 0,
+                shadowSize: 0
+            },
+            gradient: {
+                headerBg: '#667eea',
+                headerText: '#ffffff',
+                contentBg: '#f7fafc',
+                contentText: '#2d3748',
+                accentColor: '#764ba2',
+                borderColor: '#667eea',
+                borderRadius: 20,
+                shadowSize: 15
+            },
+            corporate: {
+                headerBg: '#1e3a8a',
+                headerText: '#ffffff',
+                contentBg: '#f8fafc',
+                contentText: '#334155',
+                accentColor: '#3b82f6',
+                borderColor: '#cbd5e1',
+                borderRadius: 6,
+                shadowSize: 5
+            }
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                initializeControls();
+                initializeTabs();
+                initializePresets();
+                updateAccordion();
+            } catch(error) {
+                console.error('Initialization error:', error);
+                showToast('Error loading generator. Please refresh the page.');
+            }
+        });
+
+        // Initialize Controls
+        function initializeControls() {
+            // Range inputs with live value display
+            const ranges = ['itemCount', 'animSpeed', 'borderRadius', 'headerPadding', 'contentPadding', 'itemGap', 'borderWidth', 'shadowSize'];
+            ranges.forEach(id => {
+                const input = document.getElementById(id);
+                const valueDisplay = document.getElementById(id + 'Value');
+                
+                if(input && valueDisplay) {
+                    input.addEventListener('input', function() {
+                        let suffix = 'px';
+                        if (id === 'itemCount') suffix = '';
+                        if (id === 'animSpeed') suffix = 'ms';
+                        
+                        valueDisplay.textContent = this.value + suffix;
+                        config[id] = id === 'itemCount' ? parseInt(this.value) : parseFloat(this.value);
+                        updateAccordion();
+                    });
+                }
+            });
+
+            // Color inputs
+            const colors = ['headerBg', 'headerText', 'contentBg', 'contentText', 'accentColor', 'borderColor'];
+            colors.forEach(id => {
+                const picker = document.getElementById(id);
+                const text = document.getElementById(id + 'Text');
+                
+                if(picker && text) {
+                    picker.addEventListener('input', function() {
+                        text.value = this.value;
+                        config[id] = this.value;
+                        updateAccordion();
+                    });
+
+                    text.addEventListener('input', function() {
+                        if(/^#[0-9A-F]{6}$/i.test(this.value)) {
+                            picker.value = this.value;
+                            config[id] = this.value;
+                            updateAccordion();
+                        }
+                    });
+                }
+            });
+
+            // Select inputs
+            const iconType = document.getElementById('iconType');
+            if(iconType) {
+                iconType.addEventListener('change', function() {
+                    config.iconType = this.value;
+                    updateAccordion();
+                });
+            }
+
+            // Checkboxes
+            const checkboxes = ['exclusiveExpand', 'hoverEffect', 'iconRotation', 'openFirst'];
+            checkboxes.forEach(id => {
+                const checkbox = document.getElementById(id);
+                if(checkbox) {
+                    checkbox.addEventListener('change', function() {
+                        config[id] = this.checked;
+                        updateAccordion();
+                    });
+                }
+            });
+
+            // Buttons
+            const viewCodeBtn = document.getElementById('viewCodeBtn');
+            const copyCodeBtn = document.getElementById('copyCodeBtn');
+            const copyCodeBtn2 = document.getElementById('copyCodeBtn2');
+            const downloadBtn = document.getElementById('downloadBtn');
+
+            if(viewCodeBtn) viewCodeBtn.addEventListener('click', toggleCodeView);
+            if(copyCodeBtn) copyCodeBtn.addEventListener('click', copyCode);
+            if(copyCodeBtn2) copyCodeBtn2.addEventListener('click', copyCode);
+            if(downloadBtn) downloadBtn.addEventListener('click', downloadHTML);
+        }
+
+        // Initialize Tabs
+        function initializeTabs() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const targetTab = this.getAttribute('data-tab');
+                    
+                    // Remove active from all
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    // Add active to clicked
+                    this.classList.add('active');
+                    const targetContent = document.getElementById(targetTab);
+                    if(targetContent) {
+                        targetContent.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // Initialize Presets
+        function initializePresets() {
+            const presetBtns = document.querySelectorAll('.preset-btn');
+            presetBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const presetName = this.getAttribute('data-preset');
+                    const preset = presets[presetName];
+                    
+                    if(!preset) return;
+                    
+                    // Remove active from all
+                    presetBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Apply preset
+                    Object.keys(preset).forEach(key => {
+                        config[key] = preset[key];
+                        
+                        // Update UI controls
+                        const input = document.getElementById(key);
+                        if (input) {
+                            input.value = preset[key];
+                            if (input.type === 'color') {
+                                const textInput = document.getElementById(key + 'Text');
+                                if(textInput) textInput.value = preset[key];
+                            } else if (input.type === 'range') {
+                                let suffix = 'px';
+                                if (key === 'animSpeed') suffix = 'ms';
+                                const valueDisplay = document.getElementById(key + 'Value');
+                                if(valueDisplay) valueDisplay.textContent = preset[key] + suffix;
+                            }
+                        }
+                    });
+                    
+                    updateAccordion();
+                });
+            });
+        }
+
+        // Update Accordion
+        function updateAccordion() {
+            try {
+                const preview = document.getElementById('accordionPreview');
+                if(!preview) return;
+
+                const iconMap = {
+                    chevron: '▼',
+                    plus: '+',
+                    arrow: '→',
+                    caret: '▸',
+                    none: ''
+                };
+
+                let html = '<div class="generated-accordion" style="display: flex; flex-direction: column; gap: ' + config.itemGap + 'px; max-width: 100%;">';
+
+                for (let i = 1; i <= config.itemCount; i++) {
+                    const isOpen = config.openFirst && i === 1 ? 'open' : '';
+                    html += '<details class="acc-item" ' + isOpen + ' data-index="' + i + '">';
+                    html += '<summary class="acc-header">';
+                    html += '<span class="acc-title">Section ' + i + '</span>';
+                    if(config.iconType !== 'none') {
+                        html += '<span class="acc-icon">' + iconMap[config.iconType] + '</span>';
+                    }
+                    html += '</summary>';
+                    html += '<div class="acc-content">';
+                    html += '<p>This is the content for section ' + i + '. You can add any HTML content here including text, images, lists, and more. The accordion smoothly animates when opened or closed.</p>';
+                    html += '</div>';
+                    html += '</details>';
+                }
+
+                html += '</div>';
+
+                const styles = '<style>' +
+                    '.generated-accordion { font-family: "Inter", sans-serif; }' +
+                    '.acc-item { border: ' + config.borderWidth + 'px solid ' + config.borderColor + '; border-radius: ' + config.borderRadius + 'px; overflow: hidden; transition: all ' + config.animSpeed + 'ms ease;' + (config.shadowSize > 0 ? ' box-shadow: 0 ' + config.shadowSize + 'px ' + (config.shadowSize * 2) + 'px rgba(0,0,0,0.1);' : '') + ' }' +
+                    (config.hoverEffect ? '.acc-item:hover { border-color: ' + config.accentColor + '; transform: translateY(-2px); }' : '') +
+                    '.acc-header { background: ' + config.headerBg + '; color: ' + config.headerText + '; padding: ' + config.headerPadding + 'px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; user-select: none; transition: all ' + config.animSpeed + 'ms ease; }' +
+                    '.acc-header::-webkit-details-marker { display: none; }' +
+                    '.acc-header:hover { background: ' + adjustColor(config.headerBg, 10) + '; }' +
+                    '.acc-title { font-weight: 600; font-size: 1rem; }' +
+                    '.acc-icon { transition: transform ' + config.animSpeed + 'ms ease; font-size: 1.2rem; color: ' + config.accentColor + '; }' +
+                    (config.iconRotation ? '.acc-item[open] .acc-icon { transform: ' + (config.iconType === 'chevron' ? 'rotate(180deg)' : config.iconType === 'arrow' ? 'rotate(90deg)' : 'rotate(45deg)') + '; }' : '') +
+                    '.acc-content { background: ' + config.contentBg + '; color: ' + config.contentText + '; padding: ' + config.contentPadding + 'px; line-height: 1.6; animation: fadeIn ' + config.animSpeed + 'ms ease; }' +
+                    '@keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }' +
+                    '.acc-content p { margin: 0; }' +
+                    '</style>';
+
+                preview.innerHTML = styles + html;
+
+                // Handle exclusive expand
+                if (config.exclusiveExpand) {
+                    const items = preview.querySelectorAll('.acc-item');
+                    items.forEach(item => {
+                        item.addEventListener('toggle', function() {
+                            if (this.open) {
+                                items.forEach(other => {
+                                    if (other !== this && other.open) {
+                                        other.open = false;
+                                    }
+                                });
+                            }
+                        });
+                    });
+                }
+            } catch(error) {
+                console.error('Accordion update error:', error);
+            }
+        }
+
+        // Helper: Adjust color brightness
+        function adjustColor(color, amount) {
+            try {
+                const num = parseInt(color.replace('#', ''), 16);
+                const r = Math.min(255, Math.max(0, (num >> 16) + amount));
+                const g = Math.min(255, Math.max(0, ((num >> 8) & 0x00FF) + amount));
+                const b = Math.min(255, Math.max(0, (num & 0x0000FF) + amount));
+                return '#' + ((r << 16) | (g << 8) | b).toString(16).padStart(6, '0');
+            } catch(error) {
+                return color;
+            }
+        }
+
+        // Toggle Code View
+        function toggleCodeView() {
+            try {
+                const codeOutput = document.getElementById('codeOutput');
+                const preview = document.getElementById('accordionPreview');
+                const viewCodeBtn = document.getElementById('viewCodeBtn');
+                
+                if(!codeOutput || !preview || !viewCodeBtn) return;
+                
+                if (codeOutput.style.display === 'none') {
+                    codeOutput.style.display = 'block';
+                    preview.style.display = 'none';
+                    const codeContent = document.getElementById('codeContent');
+                    if(codeContent) codeContent.textContent = generateFullCode();
+                    viewCodeBtn.innerHTML = '<i class="fas fa-eye"></i> View Preview';
+                } else {
+                    codeOutput.style.display = 'none';
+                    preview.style.display = 'block';
+                    viewCodeBtn.innerHTML = '<i class="fas fa-code"></i> View Code';
+                }
+            } catch(error) {
+                console.error('Toggle code view error:', error);
+            }
+        }
+
+        // Generate Full Code
+        function generateFullCode() {
+            const iconMap = {
+                chevron: '▼',
+                plus: '+',
+                arrow: '→',
+                caret: '▸',
+                none: ''
+            };
+
+            let itemsHTML = '';
+            for (let i = 1; i <= config.itemCount; i++) {
+                const isOpen = config.openFirst && i === 1 ? 'open' : '';
+                itemsHTML += '    <details class="acc-item" ' + isOpen + '>\n';
+                itemsHTML += '        <summary class="acc-header">\n';
+                itemsHTML += '            <span class="acc-title">Section ' + i + '</span>\n';
+                if(config.iconType !== 'none') {
+                    itemsHTML += '            <span class="acc-icon">' + iconMap[config.iconType] + '</span>\n';
+                }
+                itemsHTML += '        </summary>\n';
+                itemsHTML += '        <div class="acc-content">\n';
+                itemsHTML += '            <p>This is the content for section ' + i + '. You can add any HTML content here.</p>\n';
+                itemsHTML += '        </div>\n';
+                itemsHTML += '    </details>\n';
+            }
+
+            return '<!DOCTYPE html>\n<html lang="en">\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <title>Custom Accordion</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;\n            padding: 2rem;\n            background: #f5f5f5;\n        }\n\n        .accordion-container {\n            max-width: 800px;\n            margin: 0 auto;\n            display: flex;\n            flex-direction: column;\n            gap: ' + config.itemGap + 'px;\n        }\n\n        .acc-item {\n            border: ' + config.borderWidth + 'px solid ' + config.borderColor + ';\n            border-radius: ' + config.borderRadius + 'px;\n            overflow: hidden;\n            transition: all ' + config.animSpeed + 'ms ease;\n            ' + (config.shadowSize > 0 ? 'box-shadow: 0 ' + config.shadowSize + 'px ' + (config.shadowSize * 2) + 'px rgba(0,0,0,0.1);' : '') + '\n        }\n\n        ' + (config.hoverEffect ? '.acc-item:hover {\n            border-color: ' + config.accentColor + ';\n            transform: translateY(-2px);\n        }' : '') + '\n\n        .acc-header {\n            background: ' + config.headerBg + ';\n            color: ' + config.headerText + ';\n            padding: ' + config.headerPadding + 'px;\n            cursor: pointer;\n            list-style: none;\n            display: flex;\n            justify-content: space-between;\n            align-items: center;\n            user-select: none;\n            transition: all ' + config.animSpeed + 'ms ease;\n        }\n\n        .acc-header::-webkit-details-marker {\n            display: none;\n        }\n\n        .acc-header:hover {\n            background: ' + adjustColor(config.headerBg, 10) + ';\n        }\n\n        .acc-title {\n            font-weight: 600;\n            font-size: 1rem;\n        }\n\n        .acc-icon {\n            transition: transform ' + config.animSpeed + 'ms ease;\n            font-size: 1.2rem;\n            color: ' + config.accentColor + ';\n        }\n\n        ' + (config.iconRotation ? '.acc-item[open] .acc-icon {\n            transform: ' + (config.iconType === 'chevron' ? 'rotate(180deg)' : config.iconType === 'arrow' ? 'rotate(90deg)' : 'rotate(45deg)') + ';\n        }' : '') + '\n\n        .acc-content {\n            background: ' + config.contentBg + ';\n            color: ' + config.contentText + ';\n            padding: ' + config.contentPadding + 'px;\n            line-height: 1.6;\n            animation: fadeIn ' + config.animSpeed + 'ms ease;\n        }\n\n        @keyframes fadeIn {\n            from {\n                opacity: 0;\n                transform: translateY(-10px);\n            }\n            to {\n                opacity: 1;\n                transform: translateY(0);\n            }\n        }\n\n        .acc-content p {\n            margin: 0;\n        }\n    </style>\n</head>\n<body>\n    <div class="accordion-container">\n' + itemsHTML + '    </div>\n\n    ' + (config.exclusiveExpand ? '<script>\n        // Exclusive expand functionality\n        const items = document.querySelectorAll(".acc-item");\n        items.forEach(item => {\n            item.addEventListener("toggle", function() {\n                if (this.open) {\n                    items.forEach(other => {\n                        if (other !== this && other.open) {\n                            other.open = false;\n                        }\n                    });\n                }\n            });\n        });\n    <\/script>' : '') + '\n</body>\n</html>';
+        }
+
+        // Copy Code
+        function copyCode() {
+            try {
+                const code = generateFullCode();
+                navigator.clipboard.writeText(code).then(() => {
+                    showToast('Code copied to clipboard!');
+                }).catch(err => {
+                    console.error('Copy failed:', err);
+                    showToast('Failed to copy code. Please try again.');
+                });
+            } catch(error) {
+                console.error('Copy code error:', error);
+                showToast('Error copying code.');
+            }
+        }
+
+        // Download HTML
+        function downloadHTML() {
+            try {
+                const code = generateFullCode();
+                const blob = new Blob([code], { type: 'text/html' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'accordion.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('Accordion downloaded successfully!');
+            } catch(error) {
+                console.error('Download error:', error);
+                showToast('Error downloading file.');
+            }
+        }
+
+        // Show Toast
+        function showToast(message) {
+            try {
+                const toast = document.getElementById('toast');
+                const toastMessage = document.getElementById('toastMessage');
+                if(toast && toastMessage) {
+                    toastMessage.textContent = message;
+                    toast.classList.add('show');
+                    setTimeout(() => {
+                        toast.classList.remove('show');
+                    }, 3000);
+                }
+            } catch(error) {
+                console.error('Toast error:', error);
+            }
+        }
+    </script>
+</body>
+</html>
