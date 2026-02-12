@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Advanced CSS Accordion Generator - Pro Edition</title>
+    <title> CSS Accordion Generator</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -613,7 +613,7 @@
     <!-- Header -->
     <div class="header-section">
         <div class="container">
-            <h1 class="main-title"><i class="fas fa-bars-staggered"></i> Advanced Accordion Generator</h1>
+            <h1 class="main-title"><i class="fas fa-bars-staggered"></i> CSS Accordion Generator</h1>
             <p class="subtitle">Create beautiful, responsive, and feature-rich accordions with live preview & instant code export</p>
             
             <div class="feature-pills">
@@ -1246,7 +1246,7 @@
                     codeOutput.style.display = 'block';
                     preview.style.display = 'none';
                     const codeContent = document.getElementById('codeContent');
-                    if(codeContent) codeContent.textContent = generateFullCode();
+                    if(codeContent) codeContent.textContent = generateCSSCode();
                     viewCodeBtn.innerHTML = '<i class="fas fa-eye"></i> View Preview';
                 } else {
                     codeOutput.style.display = 'none';
@@ -1258,8 +1258,49 @@
             }
         }
 
-        // Generate Full Code
-        function generateFullCode() {
+        // Generate CSS Code Only
+        function generateCSSCode() {
+            return '/* Accordion CSS Styles */\n\n* {\n    margin: 0;\n    padding: 0;\n    box-sizing: border-box;\n}\n\nbody {\n    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;\n    padding: 2rem;\n    background: #f5f5f5;\n}\n\n.accordion-container {\n    max-width: 800px;\n    margin: 0 auto;\n    display: flex;\n    flex-direction: column;\n    gap: ' + config.itemGap + 'px;\n}\n\n.acc-item {\n    border: ' + config.borderWidth + 'px solid ' + config.borderColor + ';\n    border-radius: ' + config.borderRadius + 'px;\n    overflow: hidden;\n    transition: all ' + config.animSpeed + 'ms ease;\n    ' + (config.shadowSize > 0 ? 'box-shadow: 0 ' + config.shadowSize + 'px ' + (config.shadowSize * 2) + 'px rgba(0,0,0,0.1);' : '') + '\n}\n\n' + (config.hoverEffect ? '.acc-item:hover {\n    border-color: ' + config.accentColor + ';\n    transform: translateY(-2px);\n}\n\n' : '') + '.acc-header {\n    background: ' + config.headerBg + ';\n    color: ' + config.headerText + ';\n    padding: ' + config.headerPadding + 'px;\n    cursor: pointer;\n    list-style: none;\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    user-select: none;\n    transition: all ' + config.animSpeed + 'ms ease;\n}\n\n.acc-header::-webkit-details-marker {\n    display: none;\n}\n\n.acc-header:hover {\n    background: ' + adjustColor(config.headerBg, 10) + ';\n}\n\n.acc-title {\n    font-weight: 600;\n    font-size: 1rem;\n}\n\n.acc-icon {\n    transition: transform ' + config.animSpeed + 'ms ease;\n    font-size: 1.2rem;\n    color: ' + config.accentColor + ';\n}\n\n' + (config.iconRotation ? '.acc-item[open] .acc-icon {\n    transform: ' + (config.iconType === 'chevron' ? 'rotate(180deg)' : config.iconType === 'arrow' ? 'rotate(90deg)' : 'rotate(45deg)') + ';\n}\n\n' : '') + '.acc-content {\n    background: ' + config.contentBg + ';\n    color: ' + config.contentText + ';\n    padding: ' + config.contentPadding + 'px;\n    line-height: 1.6;\n    animation: fadeIn ' + config.animSpeed + 'ms ease;\n}\n\n@keyframes fadeIn {\n    from {\n        opacity: 0;\n        transform: translateY(-10px);\n    }\n    to {\n        opacity: 1;\n        transform: translateY(0);\n    }\n}\n\n.acc-content p {\n    margin: 0;\n}';
+        }
+
+        // Copy Code (copies CSS only)
+        function copyCode() {
+            try {
+                const code = generateCSSCode();
+                navigator.clipboard.writeText(code).then(() => {
+                    showToast('CSS code copied to clipboard!');
+                }).catch(err => {
+                    console.error('Copy failed:', err);
+                    showToast('Failed to copy code. Please try again.');
+                });
+            } catch(error) {
+                console.error('Copy code error:', error);
+                showToast('Error copying code.');
+            }
+        }
+
+        // Download HTML (still downloads full HTML)
+        function downloadHTML() {
+            try {
+                const code = generateFullHTMLCode();
+                const blob = new Blob([code], { type: 'text/html' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'accordion.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('Accordion downloaded successfully!');
+            } catch(error) {
+                console.error('Download error:', error);
+                showToast('Error downloading file.');
+            }
+        }
+
+        // Generate Full HTML Code (for download)
+        function generateFullHTMLCode() {
             const iconMap = {
                 chevron: '▼',
                 plus: '+',
@@ -1284,43 +1325,7 @@
                 itemsHTML += '    </details>\n';
             }
 
-            return '<!DOCTYPE html>\n<html lang="en">\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <title>Custom Accordion</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;\n            padding: 2rem;\n            background: #f5f5f5;\n        }\n\n        .accordion-container {\n            max-width: 800px;\n            margin: 0 auto;\n            display: flex;\n            flex-direction: column;\n            gap: ' + config.itemGap + 'px;\n        }\n\n        .acc-item {\n            border: ' + config.borderWidth + 'px solid ' + config.borderColor + ';\n            border-radius: ' + config.borderRadius + 'px;\n            overflow: hidden;\n            transition: all ' + config.animSpeed + 'ms ease;\n            ' + (config.shadowSize > 0 ? 'box-shadow: 0 ' + config.shadowSize + 'px ' + (config.shadowSize * 2) + 'px rgba(0,0,0,0.1);' : '') + '\n        }\n\n        ' + (config.hoverEffect ? '.acc-item:hover {\n            border-color: ' + config.accentColor + ';\n            transform: translateY(-2px);\n        }' : '') + '\n\n        .acc-header {\n            background: ' + config.headerBg + ';\n            color: ' + config.headerText + ';\n            padding: ' + config.headerPadding + 'px;\n            cursor: pointer;\n            list-style: none;\n            display: flex;\n            justify-content: space-between;\n            align-items: center;\n            user-select: none;\n            transition: all ' + config.animSpeed + 'ms ease;\n        }\n\n        .acc-header::-webkit-details-marker {\n            display: none;\n        }\n\n        .acc-header:hover {\n            background: ' + adjustColor(config.headerBg, 10) + ';\n        }\n\n        .acc-title {\n            font-weight: 600;\n            font-size: 1rem;\n        }\n\n        .acc-icon {\n            transition: transform ' + config.animSpeed + 'ms ease;\n            font-size: 1.2rem;\n            color: ' + config.accentColor + ';\n        }\n\n        ' + (config.iconRotation ? '.acc-item[open] .acc-icon {\n            transform: ' + (config.iconType === 'chevron' ? 'rotate(180deg)' : config.iconType === 'arrow' ? 'rotate(90deg)' : 'rotate(45deg)') + ';\n        }' : '') + '\n\n        .acc-content {\n            background: ' + config.contentBg + ';\n            color: ' + config.contentText + ';\n            padding: ' + config.contentPadding + 'px;\n            line-height: 1.6;\n            animation: fadeIn ' + config.animSpeed + 'ms ease;\n        }\n\n        @keyframes fadeIn {\n            from {\n                opacity: 0;\n                transform: translateY(-10px);\n            }\n            to {\n                opacity: 1;\n                transform: translateY(0);\n            }\n        }\n\n        .acc-content p {\n            margin: 0;\n        }\n    </style>\n</head>\n<body>\n    <div class="accordion-container">\n' + itemsHTML + '    </div>\n\n    ' + (config.exclusiveExpand ? '<script>\n        // Exclusive expand functionality\n        const items = document.querySelectorAll(".acc-item");\n        items.forEach(item => {\n            item.addEventListener("toggle", function() {\n                if (this.open) {\n                    items.forEach(other => {\n                        if (other !== this && other.open) {\n                            other.open = false;\n                        }\n                    });\n                }\n            });\n        });\n    <\/script>' : '') + '\n</body>\n</html>';
-        }
-
-        // Copy Code
-        function copyCode() {
-            try {
-                const code = generateFullCode();
-                navigator.clipboard.writeText(code).then(() => {
-                    showToast('Code copied to clipboard!');
-                }).catch(err => {
-                    console.error('Copy failed:', err);
-                    showToast('Failed to copy code. Please try again.');
-                });
-            } catch(error) {
-                console.error('Copy code error:', error);
-                showToast('Error copying code.');
-            }
-        }
-
-        // Download HTML
-        function downloadHTML() {
-            try {
-                const code = generateFullCode();
-                const blob = new Blob([code], { type: 'text/html' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'accordion.html';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                showToast('Accordion downloaded successfully!');
-            } catch(error) {
-                console.error('Download error:', error);
-                showToast('Error downloading file.');
-            }
+            return '<!DOCTYPE html>\n<html lang="en">\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <title>Custom Accordion</title>\n    <style>\n' + generateCSSCode() + '\n    </style>\n</head>\n<body>\n    <div class="accordion-container">\n' + itemsHTML + '    </div>\n\n    ' + (config.exclusiveExpand ? '<script>\n        // Exclusive expand functionality\n        const items = document.querySelectorAll(".acc-item");\n        items.forEach(item => {\n            item.addEventListener("toggle", function() {\n                if (this.open) {\n                    items.forEach(other => {\n                        if (other !== this && other.open) {\n                            other.open = false;\n                        }\n                    });\n                }\n            });\n        });\n    <\/script>' : '') + '\n</body>\n</html>';
         }
 
         // Show Toast
